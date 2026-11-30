@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:login_firebase/fcm_token_card.dart'; 
+import 'package:login_firebase/fcm_token_card.dart';
+import 'package:login_firebase/notification_service.dart';
 import 'package:login_firebase/widgets/custom_app_bar.dart';
 
 class UserInfoScreen extends StatelessWidget {
@@ -10,6 +11,44 @@ class UserInfoScreen extends StatelessWidget {
 
   Future<void> _logout() async {
     await FirebaseAuth.instance.signOut();
+  }
+
+  Future<void> _handleSubscribeKelas(BuildContext context) async {
+    try {
+      await NotificationService.subscribeKelas();
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Berhasil subscribe ke topic "kelas"'),
+        ),
+      );
+    } catch (e) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Gagal subscribe topic "kelas": $e'),
+        ),
+      );
+    }
+  }
+
+  Future<void> _handleUnsubscribeKelas(BuildContext context) async {
+    try {
+      await NotificationService.unsubscribeKelas();
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Berhasil unsubscribe dari topic "kelas"'),
+        ),
+      );
+    } catch (e) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Gagal unsubscribe topic "kelas": $e'),
+        ),
+      );
+    }
   }
 
   @override
@@ -65,7 +104,25 @@ class UserInfoScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              const FcmTokenCard(), 
+              const FcmTokenCard(),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 12,
+                runSpacing: 8,
+                alignment: WrapAlignment.center,
+                children: [
+                  ElevatedButton.icon(
+                    onPressed: () => _handleSubscribeKelas(context),
+                    icon: const Icon(Icons.notifications_active),
+                    label: const Text('Subscribe "kelas"'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => _handleUnsubscribeKelas(context),
+                    icon: const Icon(Icons.notifications_off),
+                    label: const Text('Unsubscribe "kelas"'),
+                  ),
+                ],
+              ),
             ],
           ),
         ),

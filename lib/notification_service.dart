@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:login_firebase/firebase_options.dart';
@@ -30,6 +31,12 @@ class NotificationService {
   static final FirebaseMessaging _messaging = FirebaseMessaging.instance;
   static final FlutterLocalNotificationsPlugin _localNotif =
       FlutterLocalNotificationsPlugin();
+
+  static const String topicKelas = 'kelas';
+
+  /// Ganti dengan Key pair (VAPID Key) dari Firebase Console >
+  /// Project Settings > Cloud Messaging > Web Push certificates.
+  static const String _webVapidKey = 'BLEpU0nHH0hGHtu1VZcW9KlM4VL-M6hAli2XBg3PxbnIYhr1GD9aZj4RyNDkjHovj1GtCB5jrz5oPN9t5zjjHDw';
 
   /// Channel Android (Android 8+ wajib punya channel).
   /// ID ini HARUS sama dengan yang ada di AndroidManifest.xml
@@ -69,19 +76,22 @@ class NotificationService {
 
     // 3. Ambil FCM Token (alamat tujuan notifikasi untuk device ini)
     try {
-      // ignore: deprecated_member_use
-      final token = await _messaging.getToken();
+      final token = await _messaging.getToken(
+        vapidKey: kIsWeb ? _webVapidKey : null,
+      );
       debugPrint('[FCM] TOKEN: $token');
     } catch (e) {
       debugPrint('[FCM] Gagal mengambil token: $e');
     }
-    // ignore: deprecated_member_use
+
     _messaging.onTokenRefresh.listen((newToken) {
       debugPrint('[FCM] TOKEN BARU: $newToken');
     });
 
-    // 4. Subscribe ke topic "kelas" (untuk kirim ke banyak device sekaligus)
-    await _messaging.subscribeToTopic('kelas');
+    // 4. Subscribe awal ke topic "kelas" (hanya untuk Android/iOS, bukan Web)
+    if (!kIsWeb) {
+      await _messaging.subscribeToTopic(topicKelas);
+    }
 
     // 5. FOREGROUND: pesan masuk saat aplikasi sedang dibuka
     FirebaseMessaging.onMessage.listen(_showForegroundNotification);
@@ -107,9 +117,24 @@ class NotificationService {
     }
   }
 
-  /// Menampilkan notifikasi saat aplikasi di FOREGROUND.
-  /// Android TIDAK menampilkan notifikasi FCM secara otomatis
-  /// jika aplikasi sedang dibuka, jadi kita tampilkan sendiri.
+  /// Subscribe ke topic "kelas".
+  static Future<void> subscribeKelas() async {
+    if (kIsWeb) {
+      throw UnsupportedError('Topic FCM di Flutter didukung di Android/iOS.');
+    }
+    await _messaging.subscribeToTopic(topicKelas);
+    debugPrint('[FCM] Subscribe topic: $topicKelas');
+  }
+
+  /// Unsubscribe dari topic "kelas".
+  static Future<void> unsubscribeKelas() async {
+    if (kIsWeb) {
+      throw UnsupportedError('Topic FCM di Flutter didukung di Android/iOS.');
+    }
+    await _messaging.unsubscribeFromTopic(topicKelas);
+    debugPrint('[FCM] Unsubscribe topic: $topicKelas');
+  }
+
   static Future<void> _showForegroundNotification(RemoteMessage message) async {
     debugPrint('[FCM] Pesan FOREGROUND: ${message.notification?.title}');
     final notification = message.notification;
