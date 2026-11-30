@@ -8,6 +8,10 @@ class NotificationDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final String kategori =
+        (data['kategori'] ?? '').toString().toLowerCase().trim();
+    final bool isPromo = kategori == 'promo';
+
     // Pisahkan title & body dari data tambahan
     final extraData = Map<String, dynamic>.from(data)
       ..remove('title')
@@ -18,7 +22,11 @@ class NotificationDetailScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Icon(Icons.notifications_active, size: 80, color: Colors.orange),
+          Icon(
+            isPromo ? Icons.shopping_cart : Icons.notifications_active,
+            size: 80,
+            color: isPromo ? Colors.green : Colors.orange,
+          ),
           const SizedBox(height: 16),
           Text(
             data['title']?.toString() ?? '-',
@@ -51,4 +59,7 @@ class NotificationDetailScreen extends StatelessWidget {
     );
   }
 }
+
+
+
 
