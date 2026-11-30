@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:login_firebase/fcm_token_card.dart'; // <-- BARU
+import 'package:login_firebase/fcm_token_card.dart'; 
 import 'package:login_firebase/widgets/custom_app_bar.dart';
 
 class UserInfoScreen extends StatelessWidget {
@@ -65,7 +65,7 @@ class UserInfoScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              const FcmTokenCard(), // <-- BARU (hapus 'const' jika constructor-nya non-const)
+              const FcmTokenCard(), 
             ],
           ),
         ),
