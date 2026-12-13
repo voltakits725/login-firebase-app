@@ -1,28 +1,26 @@
+import 'dart:async';
 import 'dart:convert';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:login_firebase/api/api_service.dart';
 import 'package:login_firebase/firebase_options.dart';
 import 'package:login_firebase/screens/notification_detail_screen.dart';
 
-/// Kunci global Navigator, supaya kita bisa pindah halaman
-/// dari luar widget (misalnya saat notifikasi di-klik).
+
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-/// HANDLER BACKGROUND / TERMINATED
-/// - Wajib fungsi top-level (di luar class).
-/// - Wajib diberi @pragma('vm:entry-point') agar tidak dibuang saat build release.
-/// - Dipanggil saat pesan masuk ketika aplikasi di background / mati.
+
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   debugPrint('[FCM] Pesan BACKGROUND: ${message.messageId}');
   debugPrint('[FCM] Data: ${message.data}');
-  // Catatan: notifikasi di system tray sudah ditampilkan otomatis oleh
-  // Android jika payload memiliki bagian "notification".
+ 
 }
 
 class NotificationService {
@@ -32,15 +30,32 @@ class NotificationService {
   static final FlutterLocalNotificationsPlugin _localNotif =
       FlutterLocalNotificationsPlugin();
 
+  
+  static final StreamController<RemoteMessage> _foregroundController =
+      StreamController<RemoteMessage>.broadcast();
+  static Stream<RemoteMessage> get onForegroundMessage =>
+      _foregroundController.stream;
+
+  
+  static Future<String?> getToken() async {
+    try {
+      // ignore: deprecated_member_use
+      return await _messaging.getToken(
+        vapidKey: kIsWeb ? _webVapidKey : null,
+      );
+    } catch (e) {
+      debugPrint('[FCM] Gagal mengambil token: $e');
+      return null;
+    }
+  }
+
   static const String topicKelas = 'kelas';
 
-  /// Ganti dengan Key pair (VAPID Key) dari Firebase Console >
-  /// Project Settings > Cloud Messaging > Web Push certificates.
-  static const String _webVapidKey = 'BLEpU0nHH0hGHtu1VZcW9KlM4VL-M6hAli2XBg3PxbnIYhr1GD9aZj4RyNDkjHovj1GtCB5jrz5oPN9t5zjjHDw';
+  /// VAPID Key untuk Web (dari Firebase Console).
+  static const String _webVapidKey =
+      'BLEpU0nHH0hGHtu1VZcW9KlM4VL-M6hAli2XBg3PxbnIYhr1GD9aZj4RyNDkjHovj1GtCB5jrz5oPN9t5zjjHDw';
 
-  /// Channel Android (Android 8+ wajib punya channel).
-  /// ID ini HARUS sama dengan yang ada di AndroidManifest.xml
-  /// dan di payload Postman ("channel_id").
+  
   static const AndroidNotificationChannel _channel = AndroidNotificationChannel(
     'high_importance_channel', // id
     'Notifikasi Penting', // nama yang terlihat di pengaturan HP
@@ -76,6 +91,7 @@ class NotificationService {
 
     // 3. Ambil FCM Token (alamat tujuan notifikasi untuk device ini)
     try {
+      // ignore: deprecated_member_use
       final token = await _messaging.getToken(
         vapidKey: kIsWeb ? _webVapidKey : null,
       );
@@ -84,8 +100,17 @@ class NotificationService {
       debugPrint('[FCM] Gagal mengambil token: $e');
     }
 
-    _messaging.onTokenRefresh.listen((newToken) {
+    // ignore: deprecated_member_use
+    _messaging.onTokenRefresh.listen((newToken) async {
       debugPrint('[FCM] TOKEN BARU: $newToken');
+      // Token berganti → beri tahu backend (jika sedang login)
+      if (FirebaseAuth.instance.currentUser != null) {
+        try {
+          await ApiService.registerDevice(newToken);
+        } on ApiException catch (e) {
+          debugPrint('[API] Gagal memperbarui token: $e');
+        }
+      }
     });
 
     // 4. Subscribe awal ke topic "kelas" (hanya untuk Android/iOS, bukan Web)
@@ -137,6 +162,7 @@ class NotificationService {
 
   static Future<void> _showForegroundNotification(RemoteMessage message) async {
     debugPrint('[FCM] Pesan FOREGROUND: ${message.notification?.title}');
+    _foregroundController.add(message);
     final notification = message.notification;
     if (notification == null) return;
 
