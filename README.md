@@ -174,9 +174,9 @@ tiga teman.
 
 ### Uji Coba di HP Penulis
 
-| Halaman Login | Dashboard | Edit Profil |
-| --- | --- | --- |
-| <img src="docs/screenshots/uji-coba/01-login-rafly.jpg" alt="Halaman login di HP penulis" width="260"> | <img src="docs/screenshots/uji-coba/02-dashboard-rafly.jpg" alt="Dashboard di HP penulis" width="260"> | <img src="docs/screenshots/uji-coba/03-edit-profil-rafly.jpg" alt="Edit profil di HP penulis" width="260"> | <img src="docs/screenshots/uji-coba/04-detail-notif-rafly.jpg" alt="Edit profil di HP penulis" width="260">
+| Halaman Login | Dashboard | Edit Profil | Detail Notifikasi |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/uji-coba/01-login-rafly.jpg" alt="Halaman login di HP penulis" width="220"> | <img src="docs/screenshots/uji-coba/02-dashboard-rafly.jpg" alt="Dashboard di HP penulis" width="220"> | <img src="docs/screenshots/uji-coba/03-edit-profil-rafly.jpg" alt="Edit profil di HP penulis" width="220"> | <img src="docs/screenshots/uji-coba/04-detail-notif-rafly.jpg" alt="Detail notifikasi di HP penulis" width="220"> |
 
 ### Dashboard di HP Tiga Teman
 
