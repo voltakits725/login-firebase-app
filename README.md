@@ -183,9 +183,9 @@ tiga teman.
 Aplikasi dibagikan ke tiga teman untuk diuji coba di perangkat masing-masing.
 Dashboard setiap teman menampilkan profilnya sendiri dari database backend.
 
-| Teman 1 | Teman 2 | Teman 3 |
-| --- | --- | --- |
-| <img src="docs/screenshots/uji-coba/04-dashboard-teman-1.jpg" alt="Dashboard teman 1" width="260"> | <img src="docs/screenshots/uji-coba/05-dashboard-teman-2.jpg" alt="Dashboard teman 2" width="260"> | <img src="docs/screenshots/uji-coba/06-dashboard-teman-3.jpg" alt="Dashboard teman 3" width="260"> |
+| Teman 1 | Teman 2 | Teman 3 | Teman 4 |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/uji-coba/04-dashboard-ilham.jpeg" alt="Dashboard teman 1" width="260"> | <img src="docs/screenshots/uji-coba/dashboard-deny.jpeg" alt="Dashboard teman 2" width="260"> | <img src="docs/screenshots/uji-coba/dashboard-anggara.jpeg" alt="Dashboard teman 3" width="260"> | <img src="docs/screenshots/uji-coba/dashboard-ilyas.jpeg" alt="Dashboard teman 4" width="260"> |
 
 ### Popup Push Notification di HP Tiga Teman
 
@@ -194,7 +194,7 @@ notification di HP ketiga teman.
 
 | Teman 1 | Teman 2 | Teman 3 |
 | --- | --- | --- |
-| <img src="docs/screenshots/uji-coba/07-popup-teman-1.jpg" alt="Popup notifikasi teman 1" width="260"> | <img src="docs/screenshots/uji-coba/08-popup-teman-2.jpg" alt="Popup notifikasi teman 2" width="260"> | <img src="docs/screenshots/uji-coba/09-popup-teman-3.jpg" alt="Popup notifikasi teman 3" width="260"> |
+| <img src="docs/screenshots/uji-coba/dashboard-ilham.jpeg" alt="Popup notifikasi teman 1" width="260"> | <img src="docs/screenshots/uji-coba/08-popup-teman-2.jpg" alt="Popup notifikasi teman 2" width="260"> | <img src="docs/screenshots/uji-coba/09-popup-teman-3.jpg" alt="Popup notifikasi teman 3" width="260"> |
 
 Catatan: URL gambar pada Web Admin harus berupa URL file gambar langsung
 (misalnya berakhiran `.jpg` atau `.png`), bukan alamat halaman web seperti
