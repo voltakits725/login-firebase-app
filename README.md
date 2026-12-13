@@ -185,7 +185,7 @@ Dashboard setiap teman menampilkan profilnya sendiri dari database backend.
 
 | Teman 1 | Teman 2 | Teman 3 | Teman 4 |
 | --- | --- | --- | --- |
-| <img src="docs/screenshots/uji-coba/04-dashboard-ilham.jpeg" alt="Dashboard teman 1" width="260"> | <img src="docs/screenshots/uji-coba/dashboard-deny.jpeg" alt="Dashboard teman 2" width="260"> | <img src="docs/screenshots/uji-coba/dashboard-anggara.jpeg" alt="Dashboard teman 3" width="260"> | <img src="docs/screenshots/uji-coba/dashboard-ilyas.jpeg" alt="Dashboard teman 4" width="260"> |
+| <img src="docs/screenshots/uji-coba/dashboard-ilham.jpeg" alt="Dashboard teman 1" width="260"> | <img src="docs/screenshots/uji-coba/dashboard-deny.jpeg" alt="Dashboard teman 2" width="260"> | <img src="docs/screenshots/uji-coba/dashboard-anggara.jpeg" alt="Dashboard teman 3" width="260"> | <img src="docs/screenshots/uji-coba/dashboard-ilyas.jpeg" alt="Dashboard teman 4" width="260"> |
 
 ### Popup Push Notification di HP Tiga Teman
 
