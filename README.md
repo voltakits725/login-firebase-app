@@ -12,6 +12,21 @@ sekaligus tersimpan di Kotak Masuk aplikasi.
 Backend pendamping aplikasi ini ada di repository
 [notification_api](https://github.com/voltakits725/notification_api).
 
+## Download APK
+
+APK release aplikasi ini dapat diunduh dari halaman GitHub Release berikut:
+
+**[Download APK Login Firebase v1.0.0.0](https://github.com/voltakits725/login-firebase-app/releases/tag/v1.0.0.0)**
+
+Pada halaman tersebut, unduh file `app-release.apk` pada bagian **Assets**,
+lalu install di HP Android. Bila muncul peringatan install dari sumber tidak
+dikenal, izinkan install dari browser atau file manager yang dipakai.
+
+Perlu diingat, alamat backend tertanam di dalam APK saat build. Aplikasi
+hanya dapat terhubung bila backend `notification_api` sedang berjalan pada
+alamat tersebut, misalnya laptop dan HP berada pada WiFi yang sama atau
+backend sedang dibuka melalui tunnel ngrok.
+
 ## Akun Uji Coba
 
 | Peran | Email | Kata Sandi |
@@ -153,7 +168,7 @@ flutter build apk --release --dart-define=API_BASE_URL=http://IP-LAPTOP:5000/api
 
 Hasilnya ada di `build/app/outputs/flutter-apk/app-release.apk` dan juga
 disediakan pada halaman
-[GitHub Release](https://github.com/voltakits725/login-firebase-app/releases)
+[GitHub Release v1.0.0.0](https://github.com/voltakits725/login-firebase-app/releases/tag/v1.0.0.0)
 repository ini. Perlu diingat, alamat IP laptop tertanam di dalam APK,
 sehingga bila IP berubah APK perlu di-build ulang. Konfigurasi
 `usesCleartextTraffic` pada AndroidManifest hanya untuk pengembangan lokal
