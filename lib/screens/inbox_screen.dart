@@ -122,19 +122,35 @@ class _InboxScreenState extends State<InboxScreen> {
                           itemBuilder: (context, i) {
                             final n = items[i];
                             return ListTile(
-                              leading: CircleAvatar(
-                                backgroundColor: n.isRead
-                                    ? Colors.grey.shade300
-                                    : Colors.blue,
-                                child: Icon(
-                                  n.isRead
-                                      ? Icons.drafts
-                                      : Icons.mark_email_unread,
-                                  color: n.isRead
-                                      ? Colors.grey
-                                      : Colors.white,
-                                ),
-                              ),
+                              leading: n.imageUrl != null
+                                  ? ClipRRect(
+                                      borderRadius: BorderRadius.circular(8),
+                                      child: Image.network(
+                                        n.imageUrl!,
+                                        width: 48,
+                                        height: 48,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, _, _) =>
+                                            const CircleAvatar(
+                                          child: Icon(
+                                            Icons.image_not_supported,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  : CircleAvatar(
+                                      backgroundColor: n.isRead
+                                          ? Colors.grey.shade300
+                                          : Colors.blue,
+                                      child: Icon(
+                                        n.isRead
+                                            ? Icons.drafts
+                                            : Icons.mark_email_unread,
+                                        color: n.isRead
+                                            ? Colors.grey
+                                            : Colors.white,
+                                      ),
+                                    ),
                               title: Text(
                                 n.title,
                                 style: TextStyle(

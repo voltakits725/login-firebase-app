@@ -7,20 +7,18 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:http/http.dart' as http;
 import 'package:login_firebase/api/api_service.dart';
 import 'package:login_firebase/firebase_options.dart';
 import 'package:login_firebase/screens/notification_detail_screen.dart';
 
-
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
-
 
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   debugPrint('[FCM] Pesan BACKGROUND: ${message.messageId}');
   debugPrint('[FCM] Data: ${message.data}');
- 
 }
 
 class NotificationService {
@@ -30,13 +28,11 @@ class NotificationService {
   static final FlutterLocalNotificationsPlugin _localNotif =
       FlutterLocalNotificationsPlugin();
 
-  
   static final StreamController<RemoteMessage> _foregroundController =
       StreamController<RemoteMessage>.broadcast();
   static Stream<RemoteMessage> get onForegroundMessage =>
       _foregroundController.stream;
 
-  
   static Future<String?> getToken() async {
     try {
       // ignore: deprecated_member_use
@@ -55,7 +51,6 @@ class NotificationService {
   static const String _webVapidKey =
       'BLEpU0nHH0hGHtu1VZcW9KlM4VL-M6hAli2XBg3PxbnIYhr1GD9aZj4RyNDkjHovj1GtCB5jrz5oPN9t5zjjHDw';
 
-  
   static const AndroidNotificationChannel _channel = AndroidNotificationChannel(
     'high_importance_channel', // id
     'Notifikasi Penting', // nama yang terlihat di pengaturan HP
@@ -166,30 +161,63 @@ class NotificationService {
     final notification = message.notification;
     if (notification == null) return;
 
+    var androidDetails = AndroidNotificationDetails(
+      _channel.id,
+      _channel.name,
+      channelDescription: _channel.description,
+      importance: Importance.max,
+      priority: Priority.high,
+      icon: '@mipmap/ic_launcher',
+    );
+
+    // Ada gambar? Unduh dan tampilkan sebagai Big Picture.
+    final imageUrl = notification.android?.imageUrl;
+    if (imageUrl != null) {
+      try {
+        final response = await http
+            .get(Uri.parse(imageUrl))
+            .timeout(const Duration(seconds: 5));
+        if (response.statusCode == 200) {
+          final bitmap = ByteArrayAndroidBitmap(response.bodyBytes);
+          androidDetails = AndroidNotificationDetails(
+            _channel.id,
+            _channel.name,
+            channelDescription: _channel.description,
+            importance: Importance.max,
+            priority: Priority.high,
+            icon: '@mipmap/ic_launcher',
+            largeIcon: bitmap,
+            styleInformation: BigPictureStyleInformation(
+              bitmap,
+              largeIcon: bitmap,
+              contentTitle: notification.title,
+              summaryText: notification.body,
+            ),
+          );
+        }
+      } catch (e) {
+        debugPrint('[FCM] Gagal mengunduh gambar notifikasi: $e');
+      }
+    }
+
     await _localNotif.show(
       id: notification.hashCode,
       title: notification.title,
       body: notification.body,
-      notificationDetails: NotificationDetails(
-        android: AndroidNotificationDetails(
-          _channel.id,
-          _channel.name,
-          channelDescription: _channel.description,
-          importance: Importance.max,
-          priority: Priority.high,
-          icon: '@mipmap/ic_launcher',
-        ),
-      ),
+      notificationDetails: NotificationDetails(android: androidDetails),
       payload: jsonEncode(_messageToMap(message)),
     );
   }
 
-  /// Gabungkan title, body, dan data menjadi satu Map.
+  /// Gabungkan title, body, gambar, dan data menjadi satu Map.
   static Map<String, dynamic> _messageToMap(RemoteMessage message) {
+    final imageUrl = message.notification?.android?.imageUrl ??
+        message.notification?.apple?.imageUrl;
     return {
       'title': message.notification?.title ?? '-',
       'body': message.notification?.body ?? '-',
       ...message.data,
+     'image_url': ?imageUrl,
     };
   }
 
@@ -203,7 +231,7 @@ class NotificationService {
       );
     }
 
-    // Jika Navigator belum siap (aplikasi baru start), tunggu frame pertama.
+   
     if (navigatorKey.currentState != null) {
       push();
     } else {
