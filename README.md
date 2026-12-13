@@ -193,7 +193,7 @@ Dashboard setiap teman menampilkan profilnya sendiri dari database backend.
 Notifikasi dikirim dari Web Admin dan diterima sebagai popup push
 notification di HP kelima teman.
 
-| Teman 1 | Teman 2 | Teman 3 | Teman 4 | Teman 5 |
+| Ilham Curug | Deny Cadas | Anggara Walet | Ilyas Forger | Maharani |
 | --- | --- | --- | --- | --- |
 | <img src="docs/screenshots/uji-coba/popup-ilham.jpeg" alt="Popup notifikasi teman 1" width="180"> | <img src="docs/screenshots/uji-coba/popup-deny.jpeg" alt="Popup notifikasi teman 2" width="180"> | <img src="docs/screenshots/uji-coba/popup-anggara.jpeg" alt="Popup notifikasi teman 3" width="180"> | <img src="docs/screenshots/uji-coba/popup-ilyas.jpeg" alt="Popup notifikasi teman 4" width="180"> | <img src="docs/screenshots/uji-coba/popup-maharani.jpeg" alt="Popup notifikasi teman 5" width="180"> |
 
