@@ -167,34 +167,35 @@ flutter test
 
 ## Tangkapan Layar Uji Coba
 
-Pengujian dilakukan di HP penulis dan tiga HP teman. Total ada sembilan
-tangkapan layar uji coba: halaman Login, Dashboard, dan Edit Profil di HP
-penulis, Dashboard di HP tiga teman, serta popup push notification di HP
-tiga teman.
+Pengujian dilakukan di HP penulis dan lima HP teman. Total ada empat belas
+tangkapan layar uji coba: halaman Login, Dashboard, Edit Profil, dan Detail
+Notifikasi di HP penulis, Dashboard di HP lima teman, serta popup push
+notification di HP lima teman. Bagian Web Admin menampilkan empat halaman:
+Kirim Notifikasi, Data User, Device, dan Riwayat.
 
-### Uji Coba di HP Penulis
+### Uji Coba di HP Penulis Code
 
 | Halaman Login | Dashboard | Edit Profil | Detail Notifikasi |
 | --- | --- | --- | --- |
 | <img src="docs/screenshots/uji-coba/01-login-rafly.jpg" alt="Halaman login di HP penulis" width="220"> | <img src="docs/screenshots/uji-coba/02-dashboard-rafly.jpg" alt="Dashboard di HP penulis" width="220"> | <img src="docs/screenshots/uji-coba/03-edit-profil-rafly.jpg" alt="Edit profil di HP penulis" width="220"> | <img src="docs/screenshots/uji-coba/04-detail-notif-rafly.jpg" alt="Detail notifikasi di HP penulis" width="220"> |
 
-### Dashboard di HP Tiga Teman
+### Dashboard di HP Lima Teman
 
-Aplikasi dibagikan ke tiga teman untuk diuji coba di perangkat masing-masing.
+Aplikasi dibagikan ke lima teman untuk diuji coba di perangkat masing-masing.
 Dashboard setiap teman menampilkan profilnya sendiri dari database backend.
 
-| Teman 1 | Teman 2 | Teman 3 | Teman 4 |
-| --- | --- | --- | --- |
-| <img src="docs/screenshots/uji-coba/dashboard-ilham.jpeg" alt="Dashboard teman 1" width="260"> | <img src="docs/screenshots/uji-coba/dashboard-deny.jpeg" alt="Dashboard teman 2" width="260"> | <img src="docs/screenshots/uji-coba/dashboard-anggara.jpeg" alt="Dashboard teman 3" width="260"> | <img src="docs/screenshots/uji-coba/dashboard-ilyas.jpeg" alt="Dashboard teman 4" width="260"> |
+| Teman 1 | Teman 2 | Teman 3 | Teman 4 | Teman 5 |
+| --- | --- | --- | --- | --- |
+| <img src="docs/screenshots/uji-coba/dashboard-ilham.jpeg" alt="Dashboard teman 1" width="180"> | <img src="docs/screenshots/uji-coba/dashboard-deny.jpeg" alt="Dashboard teman 2" width="180"> | <img src="docs/screenshots/uji-coba/dashboard-anggara.jpeg" alt="Dashboard teman 3" width="180"> | <img src="docs/screenshots/uji-coba/dashboard-ilyas.jpeg" alt="Dashboard teman 4" width="180"> | <img src="docs/screenshots/uji-coba/dashboard-teman-5.jpeg" alt="Dashboard teman 5" width="180"> |
 
-### Popup Push Notification di HP Tiga Teman
+### Popup Push Notification di HP Lima Teman
 
 Notifikasi dikirim dari Web Admin dan diterima sebagai popup push
-notification di HP ketiga teman.
+notification di HP kelima teman.
 
-| Teman 1 | Teman 2 | Teman 3 |
-| --- | --- | --- |
-| <img src="docs/screenshots/uji-coba/dashboard-ilham.jpeg" alt="Popup notifikasi teman 1" width="260"> | <img src="docs/screenshots/uji-coba/08-popup-teman-2.jpg" alt="Popup notifikasi teman 2" width="260"> | <img src="docs/screenshots/uji-coba/09-popup-teman-3.jpg" alt="Popup notifikasi teman 3" width="260"> |
+| Teman 1 | Teman 2 | Teman 3 | Teman 4 | Teman 5 |
+| --- | --- | --- | --- | --- |
+| <img src="docs/screenshots/uji-coba/popup-ilham.jpeg" alt="Popup notifikasi teman 1" width="180"> | <img src="docs/screenshots/uji-coba/popup-deny.jpeg" alt="Popup notifikasi teman 2" width="180"> | <img src="docs/screenshots/uji-coba/popup-anggara.jpeg" alt="Popup notifikasi teman 3" width="180"> | <img src="docs/screenshots/uji-coba/popup-ilyas.jpeg" alt="Popup notifikasi teman 4" width="180"> | <img src="docs/screenshots/uji-coba/popup-maharani.jpeg" alt="Popup notifikasi teman 5" width="180"> |
 
 Catatan: URL gambar pada Web Admin harus berupa URL file gambar langsung
 (misalnya berakhiran `.jpg` atau `.png`), bukan alamat halaman web seperti
@@ -202,10 +203,17 @@ halaman pin Pinterest.
 
 ### Web Admin
 
-Web Admin backend untuk melihat data user dan device, serta mengirim
-notifikasi ke satu user, semua user, atau topic.
+Web Admin backend dipakai untuk mengirim notifikasi ke satu user, semua
+user, atau topic, serta melihat data user, device terdaftar, dan riwayat
+notifikasi yang sudah dikirim.
 
-![Web Admin notification_api](docs/screenshots/web-admin.png)
+| Kirim Notifikasi | Data User |
+| --- | --- |
+| <img src="docs/screenshots/web-admin/kirim-notifikasi.png" alt="Halaman Kirim Notifikasi Web Admin" width="480"> | <img src="docs/screenshots/web-admin/data-user.png" alt="Halaman Data User Web Admin" width="480"> |
+
+| Device | Riwayat |
+| --- | --- |
+| <img src="docs/screenshots/web-admin/device.png" alt="Halaman Device Web Admin" width="480"> | <img src="docs/screenshots/web-admin/riwayat.png" alt="Halaman Riwayat Web Admin" width="480"> |
 
 ## Catatan Keamanan
 
