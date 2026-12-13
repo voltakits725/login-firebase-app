@@ -2,8 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:login_firebase/api/api_service.dart';
 
-/// Halaman yang dibuka ketika notifikasi di-klik
-/// (dari notifikasi push maupun dari Kotak Masuk).
+
 class NotificationDetailScreen extends StatefulWidget {
   final Map<String, dynamic> data;
 
@@ -21,13 +20,11 @@ class _NotificationDetailScreenState extends State<NotificationDetailScreen> {
     _markAsRead();
   }
 
-  /// Backend mengirim "notification_id" di data payload.
-  /// Jika ada, beri tahu backend bahwa notifikasi ini sudah dibaca.
+  
   Future<void> _markAsRead() async {
     final id = int.tryParse(widget.data['notification_id']?.toString() ?? '');
-    if (id == null) return; // notifikasi dari Postman/Firebase Console
-    // Jika app dibuka dari kondisi MATI, sesi login Firebase mungkin belum
-    // dipulihkan. Tunggu sebentar (maks. 5 detik) sampai user tersedia.
+    if (id == null) return; 
+   
     if (FirebaseAuth.instance.currentUser == null) {
       await FirebaseAuth.instance
           .authStateChanges()
@@ -49,11 +46,13 @@ class _NotificationDetailScreenState extends State<NotificationDetailScreen> {
         .toLowerCase()
         .trim();
     final bool isPromo = kategori == 'promo';
+    final String? imageUrl = data['image_url']?.toString();
 
-    // Pisahkan title, body & notification_id dari data tambahan
+    
     final extraData = Map<String, dynamic>.from(data)
       ..remove('title')
       ..remove('body')
+      ..remove('image_url')
       ..remove('notification_id');
 
     return Scaffold(
@@ -61,6 +60,19 @@ class _NotificationDetailScreenState extends State<NotificationDetailScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          if (imageUrl != null && imageUrl.isNotEmpty) ...[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.network(
+                imageUrl,
+                height: 220,
+                width: double.infinity,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
           Icon(
             isPromo ? Icons.shopping_cart : Icons.notifications_active,
             size: 80,
