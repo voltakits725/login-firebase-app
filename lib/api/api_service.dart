@@ -25,6 +25,7 @@ class ApiService {
 
   static Future<Map<String, String>> _headers() async {
     final user = FirebaseAuth.instance.currentUser;
+    
     if (user == null) {
       throw ApiException('Anda belum login', statusCode: 401);
     }
@@ -33,6 +34,7 @@ class ApiService {
       'Authorization': 'Bearer $idToken',
       'Content-Type': 'application/json',
       'Accept': 'application/json',
+      'ngrok-skip-browser-warning': 'true',
     };
   }
 
